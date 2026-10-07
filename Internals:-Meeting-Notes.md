@@ -2,6 +2,17 @@ This page contains notes from the **M2internals** meetings. Feel free to join th
 
 [[M2 Internals meetings structure and frequent topics|Internals: Meeting Agenda]] 
 
+## Meetings
+- Moderator: Doug Torrance
+- [Google Calendar](https://calendar.google.com/calendar/u/0?cid=amhyNTdvajVmcDB1YXVhYnB1bnNnY2M0OWNAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ)
+- [Zoom](https://gatech.zoom.us/j/94184975017?pwd=hdbJCZ1dhtq5FV7qdTFzTWH3S65nW0.1)
+
+### Fall 2026
+- Wednesday, September 2 @ 12 pm EDT (UTC-4) - *Core: trim & mingens* (Doug Torrance) [(video)](https://mediaspace.gatech.edu/media/M2internals+-+Fall+2026/1_z818dsms)
+- Wednesday, October 7 @ 12 pm EDT (UTC-4) - *Engine: C++ refactoring project* (Michael Burr)
+- Wednesday, November 4 @ 12 pm EST (UTC-5) - *What's new in M2 1.26.11* (Doug Torrance)
+- Wednesday, December 2 @ 12 pm EST (UTC-5) - TBA
+
 ## Notes
 - Building Macaulay2 from source
   - [[Internals: Autotools Build System]]
