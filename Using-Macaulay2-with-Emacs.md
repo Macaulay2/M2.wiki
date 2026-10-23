@@ -56,8 +56,8 @@ input umlauts using option-U) with this command
  (setq mac-option-modifier nil)
 ```
 
-Advice about using Macaulay2 in shells and within emacs is available at the [getting started documentation page
-](https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/_getting_spstarted.html).
+Advice about using Macaulay2 in shells and within emacs is available at the ["setting up Macaulay2" documentation page
+](https://macaulay2.com/doc/Macaulay2/share/doc/Macaulay2/Macaulay2Doc/html/_setting_spup_sp__Macaulay2.html).
 
 If you follow the instructions there, you will succeed in arranging it so that
 typing simply
