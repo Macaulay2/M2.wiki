@@ -2,7 +2,7 @@ Below are a list of common issues and errors related to the CMake build. See the
 
 <details>
 <summary>Out of date `gfan`</summary>
-Using an version of `gfan` <v0.7 will cause installation of the `MonodomySolver` to fail when following the CMake/ninja build instructions.
+Using an version of `gfan` lower than v0.7 will cause installation of the `MonodomySolver` to fail on the `install-packages` step of the CMake/ninja build instructions.
 One way to get around this is to build and install a local copy of `gfan` by calling the command `ninja build-gfan` from the directory `M2/M2/BUILD/build`. See [GitHub issue 3422](https://github.com/Macaulay2/M2/issues/3422) for further discussion.
 </details>
 
