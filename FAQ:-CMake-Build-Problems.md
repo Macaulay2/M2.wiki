@@ -1,9 +1,13 @@
 Below are a list of common issues and errors related to the CMake build. See the [install guide](https://github.com/Macaulay2/M2/blob/master/M2/INSTALL-CMake.md) (this is a dead link) for instructions on how to build Macaulay2 using CMake. If you run into a problem not listed below or among the list of issues labeled with [build system](https://github.com/Macaulay2/M2/labels/build%20system), please open a [new issue](https://github.com/Macaulay2/M2/issues/new).
 
 <details>
-<summary>Out of date `gfan`</summary>
-Using an version of `gfan` lower than v0.7 will cause installation of the `MonodomySolver` to fail on the `install-packages` step of the CMake/ninja build instructions.
-One way to get around this is to build and install a local copy of `gfan` by calling the command `ninja build-gfan` from the directory `M2/M2/BUILD/build`. See [GitHub issue 3422](https://github.com/Macaulay2/M2/issues/3422) for further discussion.
+<summary>Out of date <code>gfan</code></summary>
+Using an version of <code>gfan</code> lower than v0.7 will cause installation of the <code>MonodomySolver</code> to fail on the <code>install-packages</code> step of the CMake/ninja build instructions.
+One way to get around this is to build and install a local copy of <code>gfan</code> by calling the command 
+```
+ninja build-gfan
+```
+from the directory <code>M2/M2/BUILD/build</code>. See [GitHub issue 3422](https://github.com/Macaulay2/M2/issues/3422) for further discussion.
 </details>
 
 <details>
