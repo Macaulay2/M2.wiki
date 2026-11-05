@@ -43,6 +43,8 @@ Here are some dependencies you may have to install on your system to build Macau
 | [lrslib](https://cgm.cs.mcgill.ca/~avis/C/lrs.html) | ✅ | ✅ | ✅ | Used by the `Polyhedra` package |
 | [GNU make](https://www.gnu.org/software/make/) | ✅ | ❌ | ❌ | Required for building M2 and many of its dependencies |
 | [MPFI](https://gitlab.inria.fr/mpfi/mpfi) | ✅ | ✅ | ✅ | Interval arithmetic |
+| [OpenSSL](https://openssl-library.org/) | ❌ | ✅ | ❌ | Used by the `getWWW` function |
+| [R](https://www.r-project.org/) | ✅ | ✅ | ❌ | Used by the `RInterface` package |
 
 ... *TODO:* add remaining dependencies ...
 
