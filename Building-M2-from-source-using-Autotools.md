@@ -129,7 +129,7 @@ If you do not have EPEL enabled, then either install [Jansson](https://github.co
 ## OpenSUSE Tumbleweed
 
 ```
-sudo zypper install 4ti2 autoconf automake bison boost-devel bzip2 cddlib-devel cmake diffutils e-antic-devel eigen3-devel fflas-ffpack-devel flex flint-devel gawk gc-devel gcc gcc-c++ gcc-fortran gdbm-devel gfan git givaro-devel glpk-devel gmp-devel gtest libboost_regex-devel libboost_stacktrace-devel libfactory-devel libfactory-gftables libffi-devel libjansson libtool libxml2-devel lrslib make mpfi-devel mpfr-devel nauty ncurses-devel normaliz normaliz-devel ntl-devel openblas-devel patch pkgconf python3-devel tbb-devel which xz-devel zlib-devel
+sudo zypper install 4ti2 autoconf automake bison boost-devel bzip2 cddlib-devel cmake diffutils e-antic-devel eigen3-devel fflas-ffpack-devel flex flint-devel gawk gc-devel gcc gcc-c++ gcc-fortran gdbm-devel gfan git givaro-devel glpk-devel gmp-devel gtest libboost_regex-devel libboost_stacktrace-devel libfactory-devel libfactory-gftables libffi-devel libjansson-devel libtool libxml2-devel lrslib make mpfi-devel mpfr-devel nauty ncurses-devel normaliz normaliz-devel ntl-devel openblas-devel patch pkgconf python3-devel readline-devel tbb-devel which xz-devel zlib-devel
 ```
 
 ## Gentoo
