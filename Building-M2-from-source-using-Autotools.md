@@ -29,6 +29,7 @@ Here are some dependencies you may have to install on your system to build Macau
 | [CSDP](https://github.com/coin-or/Csdp) | ✅ | ✅ | ✅ | Used by the `SemidefiniteProgramming` and `SumsOfSquares` packages |
 | [Eigen](https://libeigen.gitlab.io/) | ✅ | ❌ | ✅ | Linear algebra |
 | [FFLAS-FFPACK](https://linbox-team.github.io/fflas-ffpack/) | ✅ | ❌ | ✅ | Linear algebra over finite fields (header-only, but requires linking against Givaro) |
+| [findutils](https://www.gnu.org/software/findutils/) | ✅ | ❌ | ❌ | Includes `find` and `xargs`, which are called throughout the build. |
 | [flex](https://github.com/westes/flex) |  ✅ | ❌ | ❌ | Generates html lexer for checking broken links in the html documentation |
 | [FLINT](https://flintlib.org/) | ✅ | ✅ | ✅ | Used extensively throughout the system.  On older systems, [Arb](https://arblib.org/) is also required.  |
 | [GCC](https://gcc.gnu.org/) | ✅ | ❌ | ❌ | Compiler for C, C++, and Fortran.  [Clang](https://clang.llvm.org/) is also supported.  |
@@ -129,7 +130,7 @@ If you do not have EPEL enabled, then either install [Jansson](https://github.co
 ## OpenSUSE Tumbleweed
 
 ```
-sudo zypper install 4ti2 autoconf automake bison boost-devel bzip2 cddlib-devel cmake diffutils e-antic-devel eigen3-devel fflas-ffpack-devel flex flint-devel gawk gc-devel gcc gcc-c++ gcc-fortran gdbm-devel gfan git givaro-devel glpk-devel gmp-devel gtest libboost_regex-devel libboost_stacktrace-devel libfactory-devel libfactory-gftables libffi-devel libjansson-devel libtool libxml2-devel lrslib make mpfi-devel mpfr-devel nauty ncurses-devel normaliz normaliz-devel ntl-devel openblas-devel patch pkgconf python3-devel readline-devel tbb-devel which xz-devel zlib-devel
+sudo zypper install 4ti2 autoconf automake bison boost-devel bzip2 cddlib-devel cmake diffutils e-antic-devel eigen3-devel fflas-ffpack-devel findutils flex flint-devel gawk gc-devel gcc gcc-c++ gcc-fortran gdbm-devel gfan git givaro-devel glpk-devel gmp-devel gtest libboost_regex-devel libboost_stacktrace-devel libfactory-devel libfactory-gftables libffi-devel libjansson-devel libtool libxml2-devel lrslib make mpfi-devel mpfr-devel nauty ncurses-devel normaliz normaliz-devel ntl-devel openblas-devel patch pkgconf python3-devel readline-devel tbb-devel which xz-devel zlib-devel
 ```
 
 ## Gentoo
