@@ -1,7 +1,9 @@
 - [APT-based distributions](#apt-based-distributions)
+   * [Quick install](#quick-install)
    * [Ubuntu](#ubuntu)
    * [Debian](#debian)
 - [RPM-based distributions](#rpm-based-distributions)
+   * [Quick install](#quick-install-1)
    * [Fedora](#fedora)
    * [Red Hat Enterprise Linux](#red-hat-enterprise-linux)
    * [Installing .rpm files without root access](#installing-rpm-files-without-root-access)
@@ -19,6 +21,16 @@ sudo apt install macaulay2
 ```
 
 Unless you are running Debian unstable or testing, this will likely be a slightly out-of-date version.  The Macaulay2 developers host packages for the latest version of Macaulay2 in third-party repositories.
+
+## Quick install
+
+To set up the appropriate repository for your release of Debian or Ubuntu (or a derivative like Linux Mint or Raspberry Pi OS) and install the latest version of Macaulay2, run the following:
+
+```
+/bin/bash -c "$(curl -fsSL https://macaulay2.com/Repositories/install-deb.sh)"
+```
+
+The script will ask for your password if it needs `sudo`.  To install the latest development version on Ubuntu, add `_ --dev` to the end of the command.  Run it with `_ --help` for more options.  If you would rather set up the repository by hand, follow the instructions below.
 
 ## Ubuntu
 Macaulay2 packages are available for all supported releases of Ubuntu (currently 18.04, 20.04, 22.04, 24.04, 25.10, and 26.04).  Run the following:
@@ -79,6 +91,16 @@ sudo apt install macaulay2
 # RPM-based distributions
 
 Fedora, Red Hat Enterprise Linux, and RHEL-compatible distributions like Rocky Linux and AlmaLinux use the `dnf` package manager.
+
+## Quick install
+
+To set up the appropriate repository for your release of Fedora or RHEL (or a compatible distribution) and install the latest version of Macaulay2, run the following:
+
+```
+/bin/bash -c "$(curl -fsSL https://macaulay2.com/Repositories/install-rpm.sh)"
+```
+
+The script will ask for your password if it needs `sudo`.  Run it with `_ --help` for more options.  If you would rather set up the repository by hand, follow the instructions below.
 
 ## Fedora
 
