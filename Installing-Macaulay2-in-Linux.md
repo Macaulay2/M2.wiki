@@ -78,16 +78,6 @@ sudo apt update
 sudo apt install macaulay2
 ```
 
-## oldoldstable (Debian 11 "bullseye")
-```
-sudo apt update
-sudo apt install ca-certificates wget
-sudo wget -O /usr/share/keyrings/macaulay2-archive-key.asc https://macaulay2.com/Repositories/Debian/macaulay2-archive-key.asc
-sudo wget -O /etc/apt/sources.list.d/macaulay2.sources https://macaulay2.com/Repositories/Debian/bullseye/macaulay2.sources
-sudo apt update
-sudo apt install macaulay2
-```
-
 # RPM-based distributions
 
 Fedora, Red Hat Enterprise Linux, and RHEL-compatible distributions like Rocky Linux and AlmaLinux use the `dnf` package manager.
