@@ -271,6 +271,15 @@ this feature by adding the `--without-libffi` option to `configure`.
 * `--disable-tbb`: Don't use [oneTBB](https://github.com/uxlfoundation/oneTBB), which parallelizes parts of some Gröbner basis and free resolution computations.  If it's enabled but not installed, it is built, which requires [CMake](https://cmake.org/).
 * `--with-fplll`: Link with [fplll](https://github.com/fplll/fplll), which adds the `fpLLL` strategy to the `LLL` method in the `LLLBases` package.  This is off by default.
 
+## Developer builds
+
+These options are useful when working on Macaulay2 itself.
+
+* `--enable-debug`: Turn on assertions (by not defining `NDEBUG`) and the debugging mode of the garbage collector (`GC_DEBUG`).  The resulting binary is slower, so the tests are given more time.
+* `--disable-optimize`: Compile with `-O0` instead of `-O2`, which makes it easier to step through the code in a debugger.
+* `--enable-gcov`: Instrument Macaulay2's own code (but not the libraries built along with it) for code coverage, which implies `--disable-optimize`.  After running the tests (or Macaulay2 itself), run `make coverage-report` to generate an HTML report in the `coverage` directory using [gcovr](https://gcovr.com/), and `make coverage-reset` to start over.  The `gcov` program matching your compiler is detected automatically.  If that fails, set the `GCOV_EXECUTABLE` variable, e.g., `GCOV_EXECUTABLE=gcov-14`.
+* `ULIMIT_T=no`, `ULIMIT_V=no`, `ULIMIT_S=no`: When running the tests, `make check` limits their CPU time, virtual memory, and stack size, respectively, if your shell supports it.  Set these variables to turn off the corresponding limit, e.g., `ULIMIT_V=no` when building with AddressSanitizer, which needs much more virtual memory than the limit allows.
+
 # Compiling Macaulay2
 
 After configuring Macaulay2, the next step is to run `make` from the same directory that you ran `configure`.  This should be GNU make, so if you are on a macOS or *BSD system, then use `gmake` instead.
