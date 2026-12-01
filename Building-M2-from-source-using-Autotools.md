@@ -99,18 +99,7 @@ brew install Macaulay2/tap/memtailor Macaulay2/tap/mathic Macaulay2/tap/mathicgb
   Replace the Python and gfortran version numbers with the ones appropriate for your system.
 
 ### OSX and `/usr/local` permissions issues and workaround
-Some versions of OSX restrict write operations to the `/usr/local` directory even when running with `sudo`. If you encounter permission errors when building from source -specifically in the final install step, then you can try going back to the configure step and running configure with a different prefix
-
-```
-../../configure --prefix=$HOME/my-m2
-```
-You will want to make sure that the install location is on your path by placing something like
-
-```
-PATH="$PATH:$HOME/my-m2/bin"
-```
-
-in your shells .rc file (.zshrc, etc).
+Some versions of OSX restrict write operations to the `/usr/local` directory even when running with `sudo`. If you encounter permission errors when building from source -specifically in the final install step, then you can try going back to the configure step and running configure with a different prefix, such as `--prefix=$HOME/my-m2`.  See [Installation location](#installation-location).
 
 ## Red Hat Enterprise Linux
 
@@ -175,6 +164,22 @@ Now run the following:
 ```
 
 You will likely need need to add one or more command-line options to `configure`.  For a complete list, run `../../configure --help`.  We now outline several of the most important options.
+
+## Installation location
+
+By default, `make install` installs Macaulay2 under `/usr/local`, which usually requires `sudo`.  To install somewhere else, use the `--prefix` option, e.g.:
+
+```
+../../configure --prefix=$HOME/my-m2
+```
+
+You will want to make sure that the install location is on your path by placing something like
+
+```
+PATH="$PATH:$HOME/my-m2/bin"
+```
+
+in your shells .rc file (.bashrc, .zshrc, etc).
 
 ## Configuring the documentation
 
