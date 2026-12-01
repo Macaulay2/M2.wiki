@@ -265,10 +265,6 @@ against [libffi](https://sourceware.org/libffi/).  This has been known to
 cause issues on some machines, and so it is possible to opt out of
 this feature by adding the `--without-libffi` option to `configure`.
 
-To enable the running of the NTL "wizard", which conducts time consuming
-experiments to optimize the speed of its code, before compiling it, add the
-option --enable-ntl-wizard to the "configure" command line above.
-
 ## Other optional libraries
 
 * `--without-jansson`: Don't link with [Jansson](https://github.com/akheron/jansson).  The `JSON` package then falls back on a slower parser written in the Macaulay2 language.
@@ -294,36 +290,6 @@ To specify a different installation location for the "make install" command you
 may add an option to the "make install" line, as follows:
 
         make install prefix=/foo/bar
-
-# Compiling for multiple machine architectures
-
-By default, Macaulay2 will compile in such a way that it is adapted to the
-architectural features of the CPU being used to do the compilation.  This is
-especially true for the library mpir, which exploits many of the advanced
-features of your CPU, determining them by running a small program and uses the
-output from that to determine which optimization options (of the form
-'-mtune=*' and '-march=*') to pass to gcc.
-
-If you expect the Macaulay2 binary you build to run on other machines (for
-example, if you are making a binary distribution to hand to others), then you
-must prevent that from happening.
-
-One way to do that is to pass an explicit "build target" to the configure
-script, as in this example under Mac OS X:
-
-   ./configure --build=x86_64-apple-darwin
-
-The build target will be provided to the configure scripts of the libraries
-needed, and, at least in the case of the mpir library, will prevent it from
-optimizing further.
-
-To find a suitable target, run :
-
-   config/config.guess
-
-To combine those two steps, run :
-
-   ./configure --build=`config/config.guess`
 
 # HTML validation
 
