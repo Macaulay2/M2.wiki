@@ -74,6 +74,7 @@ Here are some dependencies you may have to install on your system to build Macau
 | [GNU make](https://www.gnu.org/software/make/) | ✅ | ❌ | ❌ | Required for building M2 and many of its dependencies |
 | [MPFI](https://gitlab.inria.fr/mpfi/mpfi) | ✅ | ✅ | ✅ | Interval arithmetic |
 | [OpenSSL](https://openssl-library.org/) | ❌ | ✅ | ❌ | Used by the `getWWW` function |
+| [PALP](https://hep.itp.tuwien.ac.at/~kreuzer/CY/CYpalp.html) | ✅ | ✅ | ✅ | Used by the `PALPInterface` package |
 | [R](https://www.r-project.org/) | ✅ | ✅ | ❌ | Used by the `RInterface` package |
 
 ... *TODO:* add remaining dependencies ...
@@ -81,7 +82,7 @@ Here are some dependencies you may have to install on your system to build Macau
 ## Arch Linux
 
 ```
-sudo pacman -S 4ti2 autoconf automake bison boost boost-libs cddlib coin-or-csdp eigen fflas-ffpack flex flint gc gcc gcc-fortran gfan git givaro glpk gtest icu jansson libtool libxml2 lrs make mpfi nauty normaliz ntl onetbb openblas patch pkgconf python singular texinfo time topcom which
+sudo pacman -S 4ti2 autoconf automake bison boost boost-libs cddlib coin-or-csdp eigen fflas-ffpack flex flint gc gcc gcc-fortran gfan git givaro glpk gtest icu jansson libtool libxml2 lrs make mpfi nauty normaliz ntl onetbb openblas palp patch pkgconf python singular texinfo time topcom which
 ```
 *Note:*
 - cohomCalg, Frobby, Mathic, Mathicgb, Memtailor, and MPSolve are not available as packages on Arch Linux and will be downloaded and built.  Alternatively, Frobby is available in the [Arch User Repository](https://aur.archlinux.org/packages/frobby).
@@ -89,13 +90,13 @@ sudo pacman -S 4ti2 autoconf automake bison boost boost-libs cddlib coin-or-csdp
 ## Debian/Ubuntu
 
 ```
-sudo apt install 4ti2 autoconf automake bison ca-certificates cohomcalg coinor-csdp fflas-ffpack flex g++ gfan gfortran git install-info libboost-dev libboost-regex-dev libboost-stacktrace-dev libcdd-dev libeigen3-dev libffi-dev libflint-dev libfplll-dev libfrobby-dev libgc-dev libgdbm-dev libgivaro-dev libglpk-dev libgmp-dev libgtest-dev libjansson-dev liblzma-dev libmathic-dev libmathicgb-dev libmemtailor-dev libmpfi-dev libmpfr-dev libmps-dev libnauty-dev libncurses-dev libnormaliz-dev libntl-dev libopenblas-dev libpython3-dev libreadline-dev libsingular-dev libtbb-dev libtool-bin libxml2-dev lrslib make msolve nauty normaliz patch pkgconf python3 singular-data time topcom wget zlib1g-dev
+sudo apt install 4ti2 autoconf automake bison ca-certificates cohomcalg coinor-csdp fflas-ffpack flex g++ gfan gfortran git install-info libboost-dev libboost-regex-dev libboost-stacktrace-dev libcdd-dev libeigen3-dev libffi-dev libflint-dev libfplll-dev libfrobby-dev libgc-dev libgdbm-dev libgivaro-dev libglpk-dev libgmp-dev libgtest-dev libjansson-dev liblzma-dev libmathic-dev libmathicgb-dev libmemtailor-dev libmpfi-dev libmpfr-dev libmps-dev libnauty-dev libncurses-dev libnormaliz-dev libntl-dev libopenblas-dev libpython3-dev libreadline-dev libsingular-dev libtbb-dev libtool-bin libxml2-dev lrslib make msolve nauty normaliz palp patch pkgconf python3 singular-data time topcom wget zlib1g-dev
 ```
 
 ## Fedora
 
 ```
-sudo dnf install 4ti2 TOPCOM autoconf automake bison boost-devel cddlib-devel cohomCalg csdp-tools diffutils eigen3-devel factory-devel fflas-ffpack-devel flex flint-devel g++ gc-devel gcc-gfortran gdbm-devel gfan git glpk-devel gmp-devel gtest-devel jansson-devel lapack-devel libffi-devel libfrobby-devel libnauty-devel libnormaliz-devel libtool libxml2-devel lrslib-utils make mathic-devel mathicgb-devel memtailor-devel mpfi-devel mpfr-devel mpsolve-devel msolve nauty ncurses-devel normaliz ntl-devel patch python3-devel readline-devel tbb-devel which xz-devel zlib-devel
+sudo dnf install 4ti2 TOPCOM autoconf automake bison boost-devel cddlib-devel cohomCalg csdp-tools diffutils eigen3-devel factory-devel fflas-ffpack-devel flex flint-devel g++ gc-devel gcc-gfortran gdbm-devel gfan git glpk-devel gmp-devel gtest-devel jansson-devel lapack-devel libffi-devel libfrobby-devel libnauty-devel libnormaliz-devel libtool libxml2-devel lrslib-utils make mathic-devel mathicgb-devel memtailor-devel mpfi-devel mpfr-devel mpsolve-devel msolve nauty ncurses-devel normaliz ntl-devel palp patch python3-devel readline-devel tbb-devel which xz-devel zlib-devel
 ```
 *Note:*
 - In Fedora 41 and later, lrslib should be loaded as an environment module:
