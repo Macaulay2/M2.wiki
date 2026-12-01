@@ -181,6 +181,13 @@ PATH="$PATH:$HOME/my-m2/bin"
 
 in your shells .rc file (.bashrc, .zshrc, etc).
 
+## Emacs Lisp files
+
+The Emacs Lisp files are installed in `PREFIX/share/emacs/site-lisp/macaulay2`
+by default.  To install them elsewhere, add `--with-emacsdir=DIR`.  `DIR` must
+begin with `${prefix}` or `${exec_prefix}`, so put it in single quotes, e.g.,
+`--with-emacsdir='${prefix}/share/emacs/site-lisp'`.
+
 ## Configuring the documentation
 
 The longest step in building Macaulay2 is generating all of the examples for the documentation.  By default, documentation is generated in html format, info format, and in database files used by the Macaulay2 `help` command.  Optionally, pdf documentation may be generated.  You can configure this behavior using the `--enable-documentation` option.
