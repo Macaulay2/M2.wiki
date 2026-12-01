@@ -93,6 +93,19 @@ There are unit-tests available within the `Macaulay2/e/unit-tests` and `Macaulay
 
 Note: if the last option does not work, try running `ninja info-packages` and `cmake .` to populate the tests.
 
+### Code coverage
+To measure code coverage with gcov, configure with `-DGCOV=ON`. This compiles Macaulay2's own code (the interpreter, engine, and unit tests, but not the libraries) with `--coverage -O0`. Coverage data accumulates whenever the instrumented binaries exit, so run the tests (or Macaulay2 itself) and then generate an HTML report in the `coverage` subdirectory of the build directory using [gcovr](https://gcovr.com/):
+```
+cmake -DGCOV=ON .
+ninja M2-binary M2-unit-tests
+ctest -R unit-tests
+ninja coverage-report
+```
+- `ninja coverage-reset`: delete the accumulated coverage data to start over.
+- `COVERAGE_SOURCES='Macaulay2/e/matrix.cpp' ninja coverage-report`: restrict the report to the given source files or directories.
+- `GCOVR_OPTIONS:STRING=""`: extra options for gcovr, e.g. `--filter Macaulay2/e/`.
+- `GCOV_EXECUTABLE:STRING=""`: the `gcov` program to use. By default, the one matching the compiler is detected, e.g. `gcov-14` for `g++-14`, or `llvm-cov gcov` for Clang.
+
 ### Installing Macaulay2
 To install on `/usr`, simply run `ninja install`. To change the installation prefix, first run:
 ```
