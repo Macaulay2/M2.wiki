@@ -202,18 +202,54 @@ For most of the [dependencies](#dependencies), `configure` checks whether they a
 * `--disable-download`: Don't download the source code of missing dependencies.  It must already be in `M2/BUILD/tarfiles`.  Otherwise `make` fails when it reaches that dependency.
 * `--disable-building`: Make `configure` fail if any missing dependency would have to be built.  This is useful for checking that everything you installed was found.
 
-## Building with Python support
+## Compilers and library locations
+
+To use a different prefix, say $HOME/local, for finding libraries and include
+files installed in a nonstandard location, add the following options to the
+"configure" command line:
+        LDFLAGS="-L$HOME/local/lib" CPPFLAGS="-I$HOME/local/include"
+That step is unnecessary if the compiler was compiled from sources and installed
+with that prefix.
+
+To use a different compiler suite, such as gcc version 14,
+add something like the following to the "configure" command line:
+        CC=gcc-14 CXX=g++-14 FC=gfortran-14
+Similarly, to use Clang, add `CC=clang CXX=clang++`.
+
+To specify libraries to link against during configuration, use the LIBS
+environment variable, as described in documentation for autoconf.  For example,
+to link with libfoo, add the following option to the "configure" command line:
+
+        LIBS=-lfoo
+
+To choose which BLAS and LAPACK libraries to use, e.g., if more than one is
+installed, add `--with-blas` and `--with-lapack`, e.g.,
+`--with-blas=openblas --with-lapack=openblas`.  If no BLAS and LAPACK libraries
+are found, the reference implementations are built.
+
+If Boost is installed in a nonstandard location, add `--with-boost=DIR`, where
+`DIR` contains Boost's `include` and `lib` directories.  If its libraries
+still aren't found, add `--with-boost-libdir=DIR` as well.
+
+To see descriptions of all the environment variables that influence
+configuration, run this command and look at the section of the output
+entitled "Some influential environment variables":
+
+        ./configure --help
+
+The only one of these variables with a nonempty default value is
+CFLAGS, and its default value is "-g -O2".  That will be supplanted if
+you override it.
+
+## Building without Python support
 
 The `Python` package embeds a Python interpreter inside Macaulay2.  For this
 to work, the Macaulay2 binary needs to be linked against the Python shared
-library.  To do this, add the option `--with-python` to `configure`.  Optionally, you may specify the Python version, e.g.,
-`--with-python=3.12`.  Otherwise, the system's default version is used.
-
-Make sure that Python header files and shared library are available on your
-system.  If the Python shared library is not in a standard location, then add its path
-to `LDFLAGS`.  For example, if Python has been installed using brew, then add
-the following to `LDFLAGS`, replacing `X` with the appropriate minor version:
-`-L$(brew --prefix python)/Frameworks/Python.framework/Versions/3.X/lib`.
+library, which `configure` does by default, so make sure that the Python header
+files and shared library are available on your system.  The version of
+`python3` on your `PATH` is used unless you specify another one, e.g.,
+`--with-python=3.12`.  To build without Python support, add the option
+`--without-python` to `configure`.
 
 ## Building without libffi support
 
@@ -225,35 +261,6 @@ this feature by adding the `--without-libffi` option to `configure`.
 To enable the running of the NTL "wizard", which conducts time consuming
 experiments to optimize the speed of its code, before compiling it, add the
 option --enable-ntl-wizard to the "configure" command line above.
-
-To use a different prefix, say $HOME/local, for finding libraries and include
-files installed in a nonstandard location, add the following options to the
-"configure" command line:
-        LDFLAGS="-L$HOME/local/lib" CPPFLAGS="-I$HOME/local/include"
-That step is unnecessary if the compiler was compiled from sources and installed
-with that prefix.
-
-To use a different compiler suite, such as gcc version 4.8.2 as compiled above,
-add something like the following to the "configure" command line:
-        CC=gcc-4.8.2 CXX=g++-4.8.2 FC=gfortran-4.8.2
-That step is unnecessary if the environment variables CC and CXX are set as
-described above.
-
-To specify libraries to link against during configuration, use the LIBS
-environment variable, as described in documentation for autoconf.  For example,
-to link with libfoo, add the following option to the "configure" command line:
-
-        LIBS=-lfoo
-
-To see descriptions of all the environment variables that influence
-configuration, run this command and look at the section of the output
-entitled "Some influential environment variables":
-
-        ./configure --help
-
-The only one of these variables with a nonempty default value is
-CFLAGS, and its default value is "-g -O2".  That will be supplanted if
-you override it.
 
 # Compiling Macaulay2
 
