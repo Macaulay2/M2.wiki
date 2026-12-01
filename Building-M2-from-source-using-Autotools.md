@@ -262,6 +262,12 @@ To enable the running of the NTL "wizard", which conducts time consuming
 experiments to optimize the speed of its code, before compiling it, add the
 option --enable-ntl-wizard to the "configure" command line above.
 
+## Other optional libraries
+
+* `--without-jansson`: Don't link with [Jansson](https://github.com/akheron/jansson).  The `JSON` package then falls back on a slower parser written in the Macaulay2 language.
+* `--disable-tbb`: Don't use [oneTBB](https://github.com/uxlfoundation/oneTBB), which parallelizes parts of some Gröbner basis and free resolution computations.  If it's enabled but not installed, it is built, which requires [CMake](https://cmake.org/).
+* `--with-fplll`: Link with [fplll](https://github.com/fplll/fplll), which adds the `fpLLL` strategy to the `LLL` method in the `LLLBases` package.  This is off by default.
+
 # Compiling Macaulay2
 
 After configuring Macaulay2, the next step is to run `make` from the same directory that you ran `configure`.  This should be GNU make, so if you are on a macOS or *BSD system, then use `gmake` instead.
