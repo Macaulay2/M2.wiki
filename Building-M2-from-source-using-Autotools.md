@@ -1,3 +1,32 @@
+**Contents**
+
+* [Quick start](#quick-start)
+* [Dependencies](#dependencies)
+  * [Arch Linux](#arch-linux)
+  * [Debian/Ubuntu](#debianubuntu)
+  * [Fedora](#fedora)
+  * [macOS](#macos)
+  * [Red Hat Enterprise Linux](#red-hat-enterprise-linux)
+  * [OpenSUSE Tumbleweed](#opensuse-tumbleweed)
+  * [Gentoo](#gentoo)
+* [Getting the source code](#getting-the-source-code)
+* [Configuring the build](#configuring-the-build)
+  * [Installation location](#installation-location)
+  * [Emacs Lisp files](#emacs-lisp-files)
+  * [Configuring the documentation](#configuring-the-documentation)
+  * [Third-party libraries and programs](#third-party-libraries-and-programs)
+  * [Compilers and library locations](#compilers-and-library-locations)
+  * [Building without Python support](#building-without-python-support)
+  * [Building without libffi support](#building-without-libffi-support)
+  * [Other optional libraries](#other-optional-libraries)
+  * [Developer builds](#developer-builds)
+* [Compiling Macaulay2](#compiling-macaulay2)
+* [HTML validation](#html-validation)
+* [Rerunning the package examples](#rerunning-the-package-examples)
+* [Warning messages](#warning-messages)
+* [Autoconf, autoreconf, libtool, ...](#autoconf-autoreconf-libtool-)
+* [macOS Instructions](#macos-instructions)
+
 # Quick start
 
 After downloading the dependencies for your system (see below), do the following:
