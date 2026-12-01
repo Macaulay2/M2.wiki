@@ -192,9 +192,15 @@ The database files are always generated, expect in the following cases:
 * `--disable-documentation`: No examples are generated.  This is highly discouraged, as the `help` command will be slowed down considerably since documentation will be generated on the fly.
 * `--enable-documentation=download`:  No examples are generated, but html, info, and database documentation are downloaded from the Macaulay2 website.  This option will only work for stable releases.
 
-## Disabling downloads
+## Third-party libraries and programs
 
-In many builds, several of the dependencies must be downloaded and built.  To disable this feature, add the option `--disable-download` to `configure`.
+For most of the [dependencies](#dependencies), `configure` checks whether they are installed on your system.  Any that are missing are downloaded and built along with Macaulay2.  The following options change this behavior.
+
+* `--with-system-libs`: The garbage collector (gc), memtailor, mathic, and mathicgb are built by default even if they are installed on your system.  (We configure gc for large memory spaces, and the other three are developed alongside Macaulay2, so we build the versions included in its source code.)  This option uses the installed versions instead.  To do this for only some of them, use `--with-system-gc`, `--with-system-memtailor`, `--with-system-mathic`, or `--with-system-mathicgb`.  If an installed version can't be found, it is built anyway.
+* `--enable-build-libraries="..."`: Build the given libraries and programs even if they are installed, e.g., `--enable-build-libraries="readline flint"`.  The available names are the programs listed for `--with-unbuilt-programs` below and the libraries `cddlib`, `eigen`, `factory`, `fflas_ffpack`, `flint`, `fplll`, `frobby`, `gc`, `gdbm`, `givaro`, `glpk`, `gmp`, `gtest`, `lapack`, `linbox`, `mathic`, `mathicgb`, `memtailor`, `mpfi`, `mpfr`, `mpsolve`, `normaliz`, `ntl`, `readline`, and `tbb`.
+* `--with-unbuilt-programs="..."`: Don't build the given programs, even if they are missing, e.g., `--with-unbuilt-programs="topcom gfan"`.  The packages that use them won't work until they are installed.  The available names are `4ti2`, `cohomcalg`, `csdp`, `gfan`, `lrslib`, `msolve`, `nauty`, `palp`, and `topcom`.
+* `--disable-download`: Don't download the source code of missing dependencies.  It must already be in `M2/BUILD/tarfiles`.  Otherwise `make` fails when it reaches that dependency.
+* `--disable-building`: Make `configure` fail if any missing dependency would have to be built.  This is useful for checking that everything you installed was found.
 
 ## Building with Python support
 
