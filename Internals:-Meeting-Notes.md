@@ -8,7 +8,7 @@ This page contains notes from the **M2internals** meetings. Feel free to join th
 - [Zoom](https://gatech.zoom.us/j/94184975017?pwd=hdbJCZ1dhtq5FV7qdTFzTWH3S65nW0.1)
 
 ### Fall 2026
-- Wednesday, December 2 @ 12 pm EST (UTC-5) - *Homotopy continuation* (Anton Leykin)
+- Wednesday, December 2 @ 12 pm EST (UTC-5) - *Homotopy continuation* (Anton Leykin) [(video)](https://mediaspace.gatech.edu/media/M2internals+-+Fall+2026/1_njxed4f7)
 - Wednesday, November 4 @ 12 pm EST (UTC-5) - *What's new in M2 1.26.11* (Doug Torrance) [(video)](https://mediaspace.gatech.edu/media/M2internals+-+Fall+2026/1_212o94xs)
 - Wednesday, October 7 @ 12 pm EDT (UTC-4) - *Engine: C++ refactoring project* (Michael Burr) [(video)](https://mediaspace.gatech.edu/media/M2internals+-+Fall+2026/1_gw8apuzu)
 - Wednesday, September 2 @ 12 pm EDT (UTC-4) - *Core: trim & mingens* (Doug Torrance) [(video)](https://mediaspace.gatech.edu/media/M2internals+-+Fall+2026/1_z818dsms)
