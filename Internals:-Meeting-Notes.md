@@ -6,6 +6,10 @@ This page contains notes from the **M2internals** meetings. Feel free to join th
 - Moderator: Doug Torrance
 - [Google Calendar](https://calendar.google.com/calendar/u/0?cid=amhyNTdvajVmcDB1YXVhYnB1bnNnY2M0OWNAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ)
 
+### Spring 2027
+
+Please fill out the form at https://forms.gle/TDswuAnVprbJyfmq7 to help us plan M2internals for the coming spring.
+
 ### Fall 2026
 - Wednesday, December 2 @ 12 pm EST (UTC-5) - *Homotopy continuation* (Anton Leykin) [(video)](https://mediaspace.gatech.edu/media/M2internals+-+Fall+2026/1_njxed4f7)
 - Wednesday, November 4 @ 12 pm EST (UTC-5) - *What's new in M2 1.26.11* (Doug Torrance) [(video)](https://mediaspace.gatech.edu/media/M2internals+-+Fall+2026/1_212o94xs)
