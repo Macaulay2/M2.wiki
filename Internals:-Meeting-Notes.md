@@ -5,7 +5,6 @@ This page contains notes from the **M2internals** meetings. Feel free to join th
 ## Meetings
 - Moderator: Doug Torrance
 - [Google Calendar](https://calendar.google.com/calendar/u/0?cid=amhyNTdvajVmcDB1YXVhYnB1bnNnY2M0OWNAZ3JvdXAuY2FsZW5kYXIuZ29vZ2xlLmNvbQ)
-- [Zoom](https://gatech.zoom.us/j/94184975017?pwd=hdbJCZ1dhtq5FV7qdTFzTWH3S65nW0.1)
 
 ### Fall 2026
 - Wednesday, December 2 @ 12 pm EST (UTC-5) - *Homotopy continuation* (Anton Leykin) [(video)](https://mediaspace.gatech.edu/media/M2internals+-+Fall+2026/1_njxed4f7)
