@@ -316,6 +316,8 @@ There are some things about a new distribution of Macaulay2 that should be check
   - [pygments](https://github.com/pygments/pygments) (open a PR), used by the Jupyter kernel and minted
   - [Macaulay2Web](https://github.com/pzinn/Macaulay2Web/pull/41)
     - `npm run update-symbols` updates the autocompletion symbols
+  - [macaulay2.nvim](https://github.com/Macaulean/macaulay2.nvim)
+    - `M2 --script syntax/update-symbols.m2`
 - Update the [testbot container](https://github.com/Macaulay2/M2/tree/stable/M2/BUILD/docker/testbot), which is used in workshop repositories.
 - Binary distributions:
   - [Homebrew](https://github.com/Macaulay2/homebrew-tap)
