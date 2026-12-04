@@ -33,12 +33,7 @@ The convention for version numbers of Macaulay2 is this:
         git push -u origin release-X.Y-branch
 
   - open a draft pull request
-  - update the symbols in [`prism.js`](https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Style/prism.js), which adds syntax highlighting to the html documentation:
-
-         make -C Macaulay2/editors update-syntax-highlighting
-
-  - M2-emacs and other syntax highlighting files (vim, prism) should be updated
-
+  
   - run `npm install` in `M2/Macaulay2/packages/Style` to make sure that our vendored copy of KaTeX is up to date.
 
   - update the file [`M2/Macaulay2/packages/Macaulay2Doc/changes.m2`](https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/Macaulay2Doc/changes.m2) to take the release into account
@@ -49,6 +44,19 @@ The convention for version numbers of Macaulay2 is this:
 
     - find out which packages have been featured in articles published by the *Journal of Software for Algebra and Geometry* at https://msp.org/jsag/ since the previous release, and add certification blocks to those packages, using the template in the file [`Macaulay2/packages/CertificationTemplate`](https://github.com/Macaulay2/M2/blob/stable/M2/Macaulay2/packages/CertificationTemplate).  The git commit number in the certification should point to a version of the package that is identical with the version provided by the journal.  (If necessary, add commits and merge them in to provide one.)  Also, make appropriate entries to document the newly published and certified packages.
   - periodically rebase the branch onto the `development` branch.  Continue accepting pull requests into the `development` branch.
+  - After no more PR's that will add new symbols (e.g., new exported functions in *Core*, new packages) will be merged, build the branch locally and update the grammars:
+    + Prism (syntax highlighting in html documentation) - https://github.com/d-torrance/prismjs-macaulay2
+      - `PATH="/path/to/builddir/M2:$PATH" npm run update` to update symbols
+      - Update `CHANGELOG.md` and bump the version number in `package.json` (and `package-lock.json`).
+      - Tag the release, push to GitHub, and run `npm publish`
+      - In the M2 repo, go to `M2/Macaulay2/packages/Style` and update the version of `prismjs-macaulay2` in `package.json`.
+      - Run `npm install` and `npm run build`.
+      - Commit the new `prism.js` that was generated to the release branch.
+    + Emacs - https://github.com/Macaulay2/M2-emacs
+      - Copy the generated files from `Macaulay2/editors/emacs` (in your build directory) to the `M2-emacs` repo.
+      - Bump the version number in each of the .el files to match the upcoming M2 release
+      - Push to GitHub
+      - Update the M2-emacs submodule commit on the release branch
 * When the release is ready, do:
   -  on the branch `release-X.Y-branch`, do:
 
