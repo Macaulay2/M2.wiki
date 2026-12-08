@@ -307,14 +307,31 @@ There are some things about a new distribution of Macaulay2 that should be check
 
 # Post-Release Checklist
 
-- Grammars:
-  - [language-macaulay2](https://github.com/Macaulay2/language-macaulay2/), which affects Macaulay2 syntax highlighting on GitHub and other places.
-  - [highlightjs-macaulay2](https://github.com/d-torrance/highlightjs-macaulay2), used by reveal.js
-  - [codemirror-lang-macaulay2](https://github.com/d-torrance/codemirror-lang-macaulay2), used by [jupyterlab-macaulay2](https://github.com/d-torrance/jupyterlab-macaulay2), which is used by the Jupyter kernel
+- Grammars (Prism and Emacs were already updated before the release; see above). Run each command with the new M2 on your `PATH`. Where one repo depends on another, update them in the order listed.
+  - [language-macaulay2](https://github.com/Macaulay2/language-macaulay2/), the TextMate grammars, used for Macaulay2 syntax highlighting on GitHub (Linguist) and by vscode-macaulay2
+    - `npm run update` updates the grammars; push to `master`, since vscode-macaulay2 and Linguist fetch from it
+  - [highlightjs-macaulay2](https://github.com/d-torrance/highlightjs-macaulay2), used by reveal.js and by vscode-macaulay2's markdown previews
+    - `make update` updates the symbols; then release it on npm
   - [vscode-macaulay2](https://github.com/Macaulay2/vscode-macaulay2), the VS Code extension for Macaulay2
-    - `npm run update` updates the the TextMate grammar
+    - depends on language-macaulay2, highlightjs-macaulay2, and prismjs-macaulay2
+    - `npm run update-grammar` fetches the TextMate grammars from language-macaulay2's `master`
+    - bump `highlightjs-macaulay2` and `prismjs-macaulay2` in `package.json`
+    - `npm run update` updates the autocompletion symbols
+  - [lezer-macaulay2](https://github.com/d-torrance/lezer-macaulay2), the Lezer grammar, used by codemirror-lang-macaulay2
+    - `npm run update` updates the symbols and the operator precedence table; then release it on npm
+  - [codemirror-lang-macaulay2](https://github.com/d-torrance/codemirror-lang-macaulay2), used by jupyterlab-macaulay2
+    - depends on lezer-macaulay2
+    - bump `lezer-macaulay2` in `package.json`; `npm run update` updates the autocompletion symbols; then release it on npm
+  - [jupyterlab-macaulay2](https://github.com/d-torrance/jupyterlab-macaulay2), used by the Jupyter kernel
+    - depends on codemirror-lang-macaulay2
+    - bump `codemirror-lang-macaulay2` in `package.json` (and `yarn.lock`, with `jlpm install`)
+    - release with the [Jupyter Releaser](https://jupyter-releaser.readthedocs.io/) workflows (see `RELEASE.md`): in the Actions tab, run "Step 1: Prep Release" with the new version, check the draft release and its changelog, then run "Step 2: Publish Release", which publishes to PyPI and npm.
+  - [Macaulay2-Jupyter-Kernel](https://github.com/Macaulay2/Macaulay2-Jupyter-Kernel)
+    - `M2 --script generate-symbols.m2` updates the autocompletion symbols in `m2_kernel/symbols.py`
   - [pygments](https://github.com/pygments/pygments) (open a PR), used by the Jupyter kernel and minted
-  - [Macaulay2Web](https://github.com/pzinn/Macaulay2Web/pull/41)
+    - copy `Macaulay2/editors/pygments/macaulay2.py` from your build directory to `pygments/lexers/macaulay2.py`
+  - [Macaulay2Web](https://github.com/pzinn/Macaulay2Web)
+    - depends on prismjs-macaulay2; bump it in `package.json`
     - `npm run update-symbols` updates the autocompletion symbols
   - [macaulay2.nvim](https://github.com/Macaulean/macaulay2.nvim)
     - `M2 --script syntax/update-symbols.m2`
