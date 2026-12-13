@@ -341,6 +341,14 @@ There are some things about a new distribution of Macaulay2 that should be check
 - Update the [testbot container](https://github.com/Macaulay2/M2/tree/stable/M2/BUILD/docker/testbot), which is used in workshop repositories.
 - Binary distributions:
   - [Homebrew](https://github.com/Macaulay2/homebrew-tap)
+    - In `Formula/macaulay2.rb`, update `url` and `sha256` to the new release tag and delete the `revision` line, if any.
+    - GitHub's tarball of the tag doesn't include the submodules, so update the commits in the `git_clone_at_commit` calls to match the release. In the M2 repo, list them with:
+
+          git ls-tree release-X.Y M2/Macaulay2/editors/emacs M2/submodules/memtailor M2/submodules/mathic M2/submodules/mathicgb
+
+    - Check whether the dependencies and patches need updating.
+    - Open a pull request. CI builds the bottles; once it's green, apply the `pr-pull` label to publish them. Don't merge the pull request; `brew pr-pull` pushes the commits itself. (See [Updating a formula](https://github.com/Macaulay2/homebrew-tap/wiki/Updating-a-formula).)
+    - Once the new `macaulay2` bottles are published, update `Formula/macaulay2-common.rb` to point at one of them in a second pull request (see [Updating `macaulay2-common`](https://github.com/Macaulay2/homebrew-tap/wiki/Bottling-M2#updating-macaulay2-common)).
   - [Debian PPA](https://people.debian.org/~dtorrance/)
   - [Ubuntu PPA](https://launchpad.net/~macaulay2/+archive/ubuntu/macaulay2)
   - [Fedora](https://packages.fedoraproject.org/pkgs/Macaulay2/Macaulay2/index.html)
