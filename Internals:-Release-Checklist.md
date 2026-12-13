@@ -362,6 +362,9 @@ There are some things about a new distribution of Macaulay2 that should be check
     - The [official Fedora package](https://packages.fedoraproject.org/pkgs/Macaulay2/Macaulay2/index.html) is maintained within Fedora, so there's nothing to do for it.
     - The [Build RPM packages](https://github.com/Macaulay2/M2/actions/workflows/build-rpm.yml) workflow runs when the release tag is pushed (or run it by hand if that fails) and builds packages for Fedora and RHEL-compatible distributions.
     - Run [`Repositories/upload-rpms.sh`](https://github.com/Macaulay2/Macaulay2-web-site/blob/new-master/Repositories/upload-rpms.sh) in the website repo to upload the packages from the workflow to the dnf repositories on the website ([Fedora](https://macaulay2.com/Repositories/Fedora/) and [RHEL](https://macaulay2.com/Repositories/Scientific/)). See the comments at the top of the script for details.
+  - [Spack](https://packages.spack.io/package.html?name=macaulay2)
+    - Open a pull request on [spack-packages](https://github.com/spack/spack-packages) adding the new version to `repos/spack_repo/builtin/packages/macaulay2/package.py`. It uses the source tarball from the website, so do this after that has been uploaded (see above).
+    - [macaulay2-spack-packages](https://github.com/d-torrance/macaulay2-spack-packages) is used as a testing ground for changes before they go to spack-packages.
   - Arch
     - The [AUR package](https://aur.archlinux.org/packages/macaulay2) is maintained outside the M2 team, so there's nothing to do for it.
 - Once the Debian packages are on the website, run the [Build and push testbot Docker image](https://github.com/Macaulay2/M2/actions/workflows/docker-testbot.yml) workflow to update the [testbot container](https://github.com/Macaulay2/M2/tree/stable/M2/BUILD/docker/testbot), which is used in workshop repositories. It installs Macaulay2 from the website's apt repository.
