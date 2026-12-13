@@ -355,5 +355,9 @@ There are some things about a new distribution of Macaulay2 that should be check
     - Run the [Build Debian packages](https://github.com/Macaulay2/M2/actions/workflows/build-deb.yml) workflow.
     - Run [`Repositories/upload-debs.sh`](https://github.com/Macaulay2/Macaulay2-web-site/blob/new-master/Repositories/upload-debs.sh) in the website repo to upload the packages from the workflow to the [apt repository](https://macaulay2.com/Repositories/Debian/) on the website. See the comments at the top of the script for details.
   - [Ubuntu PPA](https://launchpad.net/~macaulay2/+archive/ubuntu/macaulay2)
+    - There are two recipes on Launchpad: [macaulay2-stable-noble](https://code.launchpad.net/~profzoom/+recipe/macaulay2-stable-noble), which builds the `debian/latest` branch, and [macaulay2-stable-bionic](https://code.launchpad.net/~profzoom/+recipe/macaulay2-stable-bionic), which builds the `ppa/bionic-stable` branch. The older Ubuntu releases need more backporting work, so `ppa/bionic-stable` has to be updated separately.
+    - The recipes build from [a copy](https://code.launchpad.net/~profzoom/macaulay2/+git/ppa) of the Salsa repository that syncs every few hours. Push any changes to Salsa, then request an import on Launchpad rather than waiting.
+    - Update the M2-emacs commit in the `nest emacs` line of each recipe to match the release (`git ls-tree release-X.Y M2/Macaulay2/editors/emacs`).
+    - Request builds.
   - [Fedora](https://packages.fedoraproject.org/pkgs/Macaulay2/Macaulay2/index.html)
   - [Arch](https://aur.archlinux.org/packages/macaulay2)
