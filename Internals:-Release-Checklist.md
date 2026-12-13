@@ -359,5 +359,8 @@ There are some things about a new distribution of Macaulay2 that should be check
     - The recipes build from [a copy](https://code.launchpad.net/~profzoom/macaulay2/+git/ppa) of the Salsa repository that syncs every few hours. Push any changes to Salsa, then request an import on Launchpad rather than waiting.
     - Update the M2-emacs commit in the `nest emacs` line of each recipe to match the release (`git ls-tree release-X.Y M2/Macaulay2/editors/emacs`).
     - Request builds.
-  - [Fedora](https://packages.fedoraproject.org/pkgs/Macaulay2/Macaulay2/index.html)
+  - Fedora and RHEL
+    - The [official Fedora package](https://packages.fedoraproject.org/pkgs/Macaulay2/Macaulay2/index.html) is maintained within Fedora, so there's nothing to do for it.
+    - The [Build RPM packages](https://github.com/Macaulay2/M2/actions/workflows/build-rpm.yml) workflow runs when the release tag is pushed (or run it by hand if that fails) and builds packages for Fedora and RHEL-compatible distributions.
+    - Run [`Repositories/upload-rpms.sh`](https://github.com/Macaulay2/Macaulay2-web-site/blob/new-master/Repositories/upload-rpms.sh) in the website repo to upload the packages from the workflow to the dnf repositories on the website ([Fedora](https://macaulay2.com/Repositories/Fedora/) and [RHEL](https://macaulay2.com/Repositories/Scientific/)). See the comments at the top of the script for details.
   - [Arch](https://aur.archlinux.org/packages/macaulay2)
