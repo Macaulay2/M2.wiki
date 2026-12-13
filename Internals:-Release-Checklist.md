@@ -349,7 +349,11 @@ There are some things about a new distribution of Macaulay2 that should be check
     - Check whether the dependencies and patches need updating.
     - Open a pull request. CI builds the bottles; once it's green, apply the `pr-pull` label to publish them. Don't merge the pull request; `brew pr-pull` pushes the commits itself. (See [Updating a formula](https://github.com/Macaulay2/homebrew-tap/wiki/Updating-a-formula).)
     - Once the new `macaulay2` bottles are published, update `Formula/macaulay2-common.rb` to point at one of them in a second pull request (see [Updating `macaulay2-common`](https://github.com/Macaulay2/homebrew-tap/wiki/Bottling-M2#updating-macaulay2-common)).
-  - [Debian PPA](https://people.debian.org/~dtorrance/)
+  - [Debian](https://tracker.debian.org/pkg/macaulay2)
+    - Prepare the packaging on [Salsa](https://salsa.debian.org/math-team/macaulay2) in the `debian/latest` branch and upload it to unstable.
+    - Backport it to the supported Debian releases (stable and oldstable, and oldoldstable if it hasn't reached end of life). Usually this just means adding a changelog entry with the right `~bpoN+1` version suffix. Push each one to Salsa in the branch for its release (e.g., `debian/trixie`).
+    - Run the [Build Debian packages](https://github.com/Macaulay2/M2/actions/workflows/build-deb.yml) workflow.
+    - Run [`Repositories/upload-debs.sh`](https://github.com/Macaulay2/Macaulay2-web-site/blob/new-master/Repositories/upload-debs.sh) in the website repo to upload the packages from the workflow to the [apt repository](https://macaulay2.com/Repositories/Debian/) on the website. See the comments at the top of the script for details.
   - [Ubuntu PPA](https://launchpad.net/~macaulay2/+archive/ubuntu/macaulay2)
   - [Fedora](https://packages.fedoraproject.org/pkgs/Macaulay2/Macaulay2/index.html)
   - [Arch](https://aur.archlinux.org/packages/macaulay2)
