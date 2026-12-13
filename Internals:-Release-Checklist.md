@@ -363,4 +363,5 @@ There are some things about a new distribution of Macaulay2 that should be check
     - The [official Fedora package](https://packages.fedoraproject.org/pkgs/Macaulay2/Macaulay2/index.html) is maintained within Fedora, so there's nothing to do for it.
     - The [Build RPM packages](https://github.com/Macaulay2/M2/actions/workflows/build-rpm.yml) workflow runs when the release tag is pushed (or run it by hand if that fails) and builds packages for Fedora and RHEL-compatible distributions.
     - Run [`Repositories/upload-rpms.sh`](https://github.com/Macaulay2/Macaulay2-web-site/blob/new-master/Repositories/upload-rpms.sh) in the website repo to upload the packages from the workflow to the dnf repositories on the website ([Fedora](https://macaulay2.com/Repositories/Fedora/) and [RHEL](https://macaulay2.com/Repositories/Scientific/)). See the comments at the top of the script for details.
-  - [Arch](https://aur.archlinux.org/packages/macaulay2)
+  - Arch
+    - The [AUR package](https://aur.archlinux.org/packages/macaulay2) is maintained outside the M2 team, so there's nothing to do for it.
