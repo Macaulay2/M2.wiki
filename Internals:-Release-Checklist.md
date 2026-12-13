@@ -68,6 +68,9 @@ The convention for version numbers of Macaulay2 is this:
    
          git push origin release-X.Y:stable
 
+  - pushing the release tag runs the [Build distribution tarballs](https://github.com/Macaulay2/M2/actions/workflows/make-dist.yml) workflow (it can also be run by hand).  Download its `dist-tarballs` artifact and upload:
+    - `Macaulay2-X.Y.tar.gz` to the [source code](https://macaulay2.com/Downloads/SourceCode/) page on the website and to the [GitHub releases](https://github.com/Macaulay2/M2/releases) page
+    - `Macaulay2-docs-X.Y.tar.gz` to the [other source code](https://macaulay2.com/Downloads/OtherSourceCode/) page on the website
   - on the web site, update the documentation and version number
   - add the new version number to the [`versions.json`](https://macaulay2.com/doc/versions.json) file on the website.  This is a file that should exist on the webserver in the same directory as the various `Macaulay2-X.Y` subdirectories containing the documentation.  It should contain a JSON object whose elements are key-value pairs corresponding to all of the Macaulay2 versions that have documentation available on the website in decreasing order.  The keys contain how each version will appear in the dropdown version selection menu, and the values contain the corresponding version numbers, e.g.,
     ```js
