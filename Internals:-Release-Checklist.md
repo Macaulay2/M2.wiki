@@ -338,7 +338,6 @@ There are some things about a new distribution of Macaulay2 that should be check
     - `npm run update-symbols` updates the autocompletion symbols
   - [macaulay2.nvim](https://github.com/Macaulean/macaulay2.nvim)
     - `M2 --script syntax/update-symbols.m2`
-- Update the [testbot container](https://github.com/Macaulay2/M2/tree/stable/M2/BUILD/docker/testbot), which is used in workshop repositories.
 - Binary distributions:
   - [Homebrew](https://github.com/Macaulay2/homebrew-tap)
     - In `Formula/macaulay2.rb`, update `url` and `sha256` to the new release tag and delete the `revision` line, if any.
@@ -365,3 +364,4 @@ There are some things about a new distribution of Macaulay2 that should be check
     - Run [`Repositories/upload-rpms.sh`](https://github.com/Macaulay2/Macaulay2-web-site/blob/new-master/Repositories/upload-rpms.sh) in the website repo to upload the packages from the workflow to the dnf repositories on the website ([Fedora](https://macaulay2.com/Repositories/Fedora/) and [RHEL](https://macaulay2.com/Repositories/Scientific/)). See the comments at the top of the script for details.
   - Arch
     - The [AUR package](https://aur.archlinux.org/packages/macaulay2) is maintained outside the M2 team, so there's nothing to do for it.
+- Once the Debian packages are on the website, run the [Build and push testbot Docker image](https://github.com/Macaulay2/M2/actions/workflows/docker-testbot.yml) workflow to update the [testbot container](https://github.com/Macaulay2/M2/tree/stable/M2/BUILD/docker/testbot), which is used in workshop repositories. It installs Macaulay2 from the website's apt repository.
