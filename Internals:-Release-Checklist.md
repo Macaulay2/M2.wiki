@@ -367,4 +367,6 @@ There are some things about a new distribution of Macaulay2 that should be check
     - [macaulay2-spack-packages](https://github.com/d-torrance/macaulay2-spack-packages) is used as a testing ground for changes before they go to spack-packages.
   - Arch
     - The [AUR package](https://aur.archlinux.org/packages/macaulay2) is maintained outside the M2 team, so there's nothing to do for it.
+  - Nix
+    - The [nixpkgs package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/ma/macaulay2/package.nix) is maintained outside the M2 team, so there's nothing to do for it.
 - Once the Debian packages are on the website, run the [Build and push testbot Docker image](https://github.com/Macaulay2/M2/actions/workflows/docker-testbot.yml) workflow to update the [testbot container](https://github.com/Macaulay2/M2/tree/stable/M2/BUILD/docker/testbot), which is used in workshop repositories. It installs Macaulay2 from the website's apt repository.
