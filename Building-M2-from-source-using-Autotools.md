@@ -159,7 +159,7 @@ Coming soon
 
 ## FreeBSD
 ```
-sudo pkg install -4ti2 arb autoconf automake bison boehm-gc-threaded boost-libs cddlib coin-or-csdp eigen fflas-ffpack flex flint2 frobby gdbm git givaro glpk gmake googletest gtar jansson libffi libnormaliz libtool libxml2 lrslib mpfi mpfr nauty ntl onetbb openblas palp pkgconf python3 readline singular texinfo topcom
+sudo pkg install 4ti2 arb autoconf automake bison boehm-gc-threaded boost-libs cddlib coin-or-csdp eigen fflas-ffpack flex flint2 frobby gdbm git givaro glpk gmake googletest gtar jansson libffi libnormaliz libtool libxml2 lrslib mpfi mpfr nauty ntl onetbb openblas palp pkgconf python3 readline singular texinfo topcom
 ```
 # Getting the source code
 
