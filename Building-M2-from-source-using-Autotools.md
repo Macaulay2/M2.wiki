@@ -9,6 +9,8 @@
   * [Red Hat Enterprise Linux](#red-hat-enterprise-linux)
   * [OpenSUSE Tumbleweed](#opensuse-tumbleweed)
   * [Gentoo](#gentoo)
+  * [FreeBSD](#freebsd)
+
 * [Getting the source code](#getting-the-source-code)
 * [Configuring the build](#configuring-the-build)
   * [Installation location](#installation-location)
